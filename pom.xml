@@ -10,11 +10,11 @@
   </parent>
 
   <groupId>io.jenkins.plugins</groupId>
-  <artifactId>jcasc-drift-inspector</artifactId>
+  <artifactId>configuration-as-code-drift</artifactId>
   <version>${changelist}</version>
   <packaging>hpi</packaging>
 
-  <name>JCasC Drift Inspector</name>
+  <name>Configuration as Code Drift</name>
   <description>Detects, visualizes, and helps reconcile configuration drift between declarative Jenkins Configuration as Code (JCasC) YAML files and the live running Jenkins controller.</description>
   <url>https://github.com/jenkinsci/${project.artifactId}-plugin</url>
 

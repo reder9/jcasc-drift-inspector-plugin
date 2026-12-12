@@ -24,7 +24,7 @@ import org.kohsuke.stapler.interceptor.RequirePOST;
 import org.kohsuke.stapler.verb.GET;
 
 /**
- * Manage Jenkins entry point and JSON/YAML API controller for JCasC Drift Inspector.
+ * Manage Jenkins entry point and JSON/YAML API controller for Configuration as Code Drift.
  */
 @Extension
 public class JcascDriftInspectorLink extends ManagementLink {
@@ -38,7 +38,7 @@ public class JcascDriftInspectorLink extends ManagementLink {
 
     @Override
     public String getDisplayName() {
-        return "JCasC Drift Inspector";
+        return "Configuration as Code Drift";
     }
 
     @Override
@@ -48,7 +48,7 @@ public class JcascDriftInspectorLink extends ManagementLink {
 
     @Override
     public String getUrlName() {
-        return "jcasc-drift-inspector";
+        return "configuration-as-code-drift";
     }
 
     @NonNull
@@ -128,7 +128,7 @@ public class JcascDriftInspectorLink extends ManagementLink {
         rsp.setContentType("text/yaml; charset=UTF-8");
         rsp.setCharacterEncoding(StandardCharsets.UTF_8.name());
         if (download) {
-            rsp.setHeader("Content-Disposition", "attachment; filename=\"jcasc-drift-patch.yaml\"");
+            rsp.setHeader("Content-Disposition", "attachment; filename=\"configuration-as-code-drift-patch.yaml\"");
         }
         rsp.getWriter().write(report.getReconciliationPatchYaml());
     }

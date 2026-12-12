@@ -99,17 +99,17 @@ class JcascDriftInspectorJenkinsTest {
         ConfigurationAsCode.get().configure(cascFile.toAbsolutePath().toString());
 
         try (JenkinsRule.WebClient wc = r.createWebClient()) {
-            Page htmlPage = wc.goTo("jcasc-drift-inspector");
+            Page htmlPage = wc.goTo("configuration-as-code-drift");
             assertEquals(200, htmlPage.getWebResponse().getStatusCode());
-            assertTrue(htmlPage.getWebResponse().getContentAsString().contains("JCasC Drift Inspector"));
+            assertTrue(htmlPage.getWebResponse().getContentAsString().contains("Configuration as Code Drift"));
 
-            Page jsonPage = wc.goTo("jcasc-drift-inspector/report", "application/json");
+            Page jsonPage = wc.goTo("configuration-as-code-drift/report", "application/json");
             assertEquals(200, jsonPage.getWebResponse().getStatusCode());
             String json = jsonPage.getWebResponse().getContentAsString();
             assertNotNull(json);
             assertTrue(json.contains("\"cascConfigured\" : true"));
 
-            Page patchPage = wc.goTo("jcasc-drift-inspector/patch", "text/yaml");
+            Page patchPage = wc.goTo("configuration-as-code-drift/patch", "text/yaml");
             assertEquals(200, patchPage.getWebResponse().getStatusCode());
             assertTrue(patchPage.getWebResponse().getContentAsString().contains("#"));
         }
@@ -131,15 +131,18 @@ class JcascDriftInspectorJenkinsTest {
             viewerWc.login("viewer");
             viewerWc.setThrowExceptionOnFailingStatusCode(false);
             assertEquals(
-                    403, viewerWc.goTo("jcasc-drift-inspector").getWebResponse().getStatusCode());
-            assertEquals(
                     403,
-                    viewerWc.goTo("jcasc-drift-inspector/report", null)
+                    viewerWc.goTo("configuration-as-code-drift")
                             .getWebResponse()
                             .getStatusCode());
             assertEquals(
                     403,
-                    viewerWc.goTo("jcasc-drift-inspector/patch", null)
+                    viewerWc.goTo("configuration-as-code-drift/report", null)
+                            .getWebResponse()
+                            .getStatusCode());
+            assertEquals(
+                    403,
+                    viewerWc.goTo("configuration-as-code-drift/patch", null)
                             .getWebResponse()
                             .getStatusCode());
         }
@@ -151,20 +154,22 @@ class JcascDriftInspectorJenkinsTest {
 
             assertEquals(
                     405,
-                    adminWc.goTo("jcasc-drift-inspector/scan").getWebResponse().getStatusCode());
-            assertEquals(
-                    405,
-                    adminWc.goTo("jcasc-drift-inspector/ignore?path=jenkins.numExecutors")
+                    adminWc.goTo("configuration-as-code-drift/scan")
                             .getWebResponse()
                             .getStatusCode());
             assertEquals(
                     405,
-                    adminWc.goTo("jcasc-drift-inspector/unignore?path=jenkins.numExecutors")
+                    adminWc.goTo("configuration-as-code-drift/ignore?path=jenkins.numExecutors")
+                            .getWebResponse()
+                            .getStatusCode());
+            assertEquals(
+                    405,
+                    adminWc.goTo("configuration-as-code-drift/unignore?path=jenkins.numExecutors")
                             .getWebResponse()
                             .getStatusCode());
 
             WebRequest ignoreReq = new WebRequest(
-                    URI.create(r.getURL() + "jcasc-drift-inspector/ignore?path=jenkins.numExecutors")
+                    URI.create(r.getURL() + "configuration-as-code-drift/ignore?path=jenkins.numExecutors")
                             .toURL(),
                     HttpMethod.POST);
             adminWc.addCrumb(ignoreReq);
@@ -174,7 +179,7 @@ class JcascDriftInspectorJenkinsTest {
                     JcascDriftGlobalConfiguration.get().getIgnorePatternList().contains("jenkins.numExecutors"));
 
             WebRequest unignoreReq = new WebRequest(
-                    URI.create(r.getURL() + "jcasc-drift-inspector/unignore?path=jenkins.numExecutors")
+                    URI.create(r.getURL() + "configuration-as-code-drift/unignore?path=jenkins.numExecutors")
                             .toURL(),
                     HttpMethod.POST);
             adminWc.addCrumb(unignoreReq);
@@ -190,7 +195,7 @@ class JcascDriftInspectorJenkinsTest {
         Path cascFile = tempDir.resolve("self-config.yaml");
         Files.writeString(cascFile, """
                 unclassified:
-                  jcascDriftInspector:
+                  configurationAsCodeDrift:
                     ignorePatterns: |
                       jenkins.crumbIssuer
                       unclassified.location.url

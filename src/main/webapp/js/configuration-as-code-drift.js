@@ -6,7 +6,7 @@
         return;
     }
 
-    const baseUrl = root.getAttribute("data-base-url") || "/jcasc-drift-inspector";
+    const baseUrl = root.getAttribute("data-base-url") || "/configuration-as-code-drift";
     let state = {
         report: null,
         history: [],
@@ -538,12 +538,12 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = "jcasc-drift-report.json";
+        a.download = "configuration-as-code-drift-report.json";
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
-        showToast("Downloaded jcasc-drift-report.json");
+        showToast("Downloaded configuration-as-code-drift-report.json");
     });
 
     // Tab switching

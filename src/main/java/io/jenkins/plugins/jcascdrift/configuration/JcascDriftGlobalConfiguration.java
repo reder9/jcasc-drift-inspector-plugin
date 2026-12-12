@@ -13,11 +13,11 @@ import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.verb.POST;
 
 /**
- * Global configuration for JCasC Drift Inspector (also configurable via JCasC under
- * {@code unclassified.jcascDriftInspector}).
+ * Global configuration for Configuration as Code Drift (also configurable via JCasC under
+ * {@code unclassified.configurationAsCodeDrift}).
  */
 @Extension
-@Symbol("jcascDriftInspector")
+@Symbol("configurationAsCodeDrift")
 public final class JcascDriftGlobalConfiguration extends GlobalConfiguration {
 
     private String ignorePatterns = "";

@@ -14,12 +14,12 @@ import io.jenkins.plugins.jcascdrift.service.JcascDriftService;
 public class DriftAdministrativeMonitor extends AdministrativeMonitor {
 
     public DriftAdministrativeMonitor() {
-        super("jcascDriftInspector");
+        super("configurationAsCodeDrift");
     }
 
     @Override
     public String getDisplayName() {
-        return "JCasC Drift Inspector";
+        return "Configuration as Code Drift";
     }
 
     @Override

@@ -4,12 +4,12 @@
         <form method="post" action="${rootURL}/${it.url}/disable" name="${it.id}">
             <f:submit value="${%Dismiss}" />
         </form>
-        <strong>JCasC Configuration Drift Detected:</strong>
+        <strong>Configuration as Code Drift Detected:</strong>
         ${it.managedDriftCount} managed configuration difference(s) found between your declarative JCasC YAML and the live Jenkins controller
         <j:if test="${it.highSeverityCount > 0}">
             (including <strong>${it.highSeverityCount} high-severity</strong> item(s))
         </j:if>.
-        <a href="${rootURL}/jcasc-drift-inspector" class="jenkins-button jenkins-button--tertiary" style="margin-left: 8px;">
+        <a href="${rootURL}/configuration-as-code-drift" class="jenkins-button jenkins-button--tertiary" style="margin-left: 8px;">
             Inspect Drift
         </a>
     </div>

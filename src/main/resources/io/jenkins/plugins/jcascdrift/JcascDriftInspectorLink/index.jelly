@@ -1,11 +1,11 @@
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:l="/lib/layout">
-    <l:layout title="JCasC Drift Inspector" permission="${app.ADMINISTER}" type="one-column">
+    <l:layout title="Configuration as Code Drift" permission="${app.ADMINISTER}" type="one-column">
         <l:header>
-            <link rel="stylesheet" href="${rootURL}/plugin/jcasc-drift-inspector/css/jcasc-drift-inspector.css" />
+            <link rel="stylesheet" href="${rootURL}/plugin/configuration-as-code-drift/css/configuration-as-code-drift.css" />
         </l:header>
         <l:main-panel>
-            <div id="jdi-root" class="jdi-shell" data-base-url="${rootURL}/jcasc-drift-inspector" data-root-url="${rootURL}">
+            <div id="jdi-root" class="jdi-shell" data-base-url="${rootURL}/configuration-as-code-drift" data-root-url="${rootURL}">
                 <!-- Header Bar -->
                 <div class="jdi-header">
                     <div class="jdi-header-title">
@@ -18,7 +18,7 @@
                             </svg>
                         </div>
                         <div>
-                            <h1 class="jdi-h1">JCasC Drift Inspector</h1>
+                            <h1 class="jdi-h1">Configuration as Code Drift</h1>
                             <p class="jdi-subtitle">Compare declarative Configuration as Code YAML against the live running Jenkins controller</p>
                         </div>
                     </div>
@@ -143,7 +143,7 @@
                                 </svg>
                                 <span>Copy Patch YAML</span>
                             </button>
-                            <a href="${rootURL}/jcasc-drift-inspector/patch?download=true" class="jenkins-button jenkins-button--secondary jdi-btn-inline">
+                            <a href="${rootURL}/configuration-as-code-drift/patch?download=true" class="jenkins-button jenkins-button--secondary jdi-btn-inline">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                                     <polyline points="7 10 12 15 17 10"/>
@@ -203,7 +203,7 @@
                     <div class="jdi-modal">
                         <h3 id="jdi-modal-title" class="jdi-modal-title">Ignore YAML Path?</h3>
                         <p class="jdi-modal-body">
-                            Add the following path to JCasC Drift Inspector's global ignore list and re-run the scan:
+                            Add the following path to Configuration as Code Drift's global ignore list and re-run the scan:
                         </p>
                         <code id="jdi-modal-path" class="jdi-modal-code"></code>
                         <div class="jdi-modal-actions">
@@ -216,7 +216,7 @@
                 <!-- Toast Container -->
                 <div id="jdi-toast-container" class="jdi-toast-container" aria-live="polite"></div>
             </div>
-            <script src="${rootURL}/plugin/jcasc-drift-inspector/js/jcasc-drift-inspector.js"></script>
+            <script src="${rootURL}/plugin/configuration-as-code-drift/js/configuration-as-code-drift.js"></script>
         </l:main-panel>
     </l:layout>
 </j:jelly>

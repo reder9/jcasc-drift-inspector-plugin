@@ -19,7 +19,7 @@ public class DriftCheckPeriodicWork extends AsyncPeriodicWork {
     private volatile long lastRunEpochMillis;
 
     public DriftCheckPeriodicWork() {
-        super("JCasC Drift Inspector Periodic Check");
+        super("Configuration as Code Drift Periodic Check");
     }
 
     @Override
@@ -48,7 +48,7 @@ public class DriftCheckPeriodicWork extends AsyncPeriodicWork {
         lastRunEpochMillis = now;
         DriftReport report = JcascDriftService.get().runScan();
         if (report.isCascConfigured() && !report.getSummary().isInSync()) {
-            LOGGER.info(() -> "JCasC Drift Inspector detected "
+            LOGGER.info(() -> "Configuration as Code Drift detected "
                     + report.getSummary().getTotalManaged()
                     + " managed drift item(s).");
         }

@@ -1,6 +1,6 @@
 <?jelly escape-by-default='true'?>
 <j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
-    <f:section title="JCasC Drift Inspector">
+    <f:section title="Configuration as Code Drift">
         <f:entry title="Ignored YAML Path Patterns" field="ignorePatterns">
             <f:textarea />
         </f:entry>
