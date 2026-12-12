@@ -21,6 +21,7 @@ import org.kohsuke.stapler.QueryParameter;
 import org.kohsuke.stapler.StaplerRequest2;
 import org.kohsuke.stapler.StaplerResponse2;
 import org.kohsuke.stapler.interceptor.RequirePOST;
+import org.kohsuke.stapler.verb.GET;
 
 /**
  * Manage Jenkins entry point and JSON/YAML API controller for JCasC Drift Inspector.
@@ -64,7 +65,10 @@ public class JcascDriftInspectorLink extends ManagementLink {
 
     /**
      * Returns the current cached drift report (running an initial scan if none is cached yet).
+     * Read-only endpoint protected by {@link Jenkins#ADMINISTER}.
      */
+    @GET
+    @SuppressWarnings("lgtm[jenkins/csrf]")
     public void doReport(StaplerRequest2 req, StaplerResponse2 rsp) throws IOException {
         Jenkins.get().checkPermission(Jenkins.ADMINISTER);
         DriftReport report = JcascDriftService.get().getOrRunScan();
@@ -113,7 +117,10 @@ public class JcascDriftInspectorLink extends ManagementLink {
 
     /**
      * Returns the minimal YAML reconciliation patch for the latest drift report.
+     * Read-only endpoint protected by {@link Jenkins#ADMINISTER}.
      */
+    @GET
+    @SuppressWarnings("lgtm[jenkins/csrf]")
     public void doPatch(StaplerRequest2 req, StaplerResponse2 rsp, @QueryParameter(required = false) boolean download)
             throws IOException {
         Jenkins.get().checkPermission(Jenkins.ADMINISTER);

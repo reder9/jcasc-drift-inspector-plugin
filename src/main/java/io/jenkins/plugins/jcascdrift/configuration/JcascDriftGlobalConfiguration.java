@@ -6,9 +6,11 @@ import hudson.util.FormValidation;
 import java.util.Arrays;
 import java.util.List;
 import jenkins.model.GlobalConfiguration;
+import jenkins.model.Jenkins;
 import org.jenkinsci.Symbol;
 import org.kohsuke.stapler.DataBoundSetter;
 import org.kohsuke.stapler.QueryParameter;
+import org.kohsuke.stapler.verb.POST;
 
 /**
  * Global configuration for JCasC Drift Inspector (also configurable via JCasC under
@@ -150,7 +152,9 @@ public final class JcascDriftGlobalConfiguration extends GlobalConfiguration {
         save();
     }
 
+    @POST
     public FormValidation doCheckCheckIntervalMinutes(@QueryParameter String value) {
+        Jenkins.get().checkPermission(Jenkins.ADMINISTER);
         try {
             int minutes = Integer.parseInt(value.trim());
             if (minutes < 0) {
@@ -166,7 +170,9 @@ public final class JcascDriftGlobalConfiguration extends GlobalConfiguration {
         }
     }
 
+    @POST
     public FormValidation doCheckMaxHistoryEntries(@QueryParameter String value) {
+        Jenkins.get().checkPermission(Jenkins.ADMINISTER);
         try {
             int max = Integer.parseInt(value.trim());
             if (max < 5 || max > 200) {
