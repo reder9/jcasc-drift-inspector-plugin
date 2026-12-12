@@ -1,0 +1,23 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:f="/lib/form">
+    <f:section title="JCasC Drift Inspector">
+        <f:entry title="Ignored YAML Path Patterns" field="ignorePatterns">
+            <f:textarea />
+        </f:entry>
+        <f:entry title="Background Scan Interval (Minutes)" field="checkIntervalMinutes">
+            <f:number min="0" default="60" />
+        </f:entry>
+        <f:entry title="Enable Manage Jenkins Drift Alert" field="enableAdministrativeMonitor">
+            <f:checkbox default="true" />
+        </f:entry>
+        <f:entry title="Normalize Line Endings &amp; Trailing Whitespace" field="normalizeLineEndings">
+            <f:checkbox default="true" />
+        </f:entry>
+        <f:entry title="Strict Mode (Flag Exported Nested Defaults as Managed Drift)" field="strictExtraProperties">
+            <f:checkbox default="false" />
+        </f:entry>
+        <f:entry title="Maximum Scan History Entries" field="maxHistoryEntries">
+            <f:number min="5" max="200" default="25" />
+        </f:entry>
+    </f:section>
+</j:jelly>

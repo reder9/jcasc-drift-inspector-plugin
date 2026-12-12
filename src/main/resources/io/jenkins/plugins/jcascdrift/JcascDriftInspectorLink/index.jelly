@@ -1,0 +1,222 @@
+<?jelly escape-by-default='true'?>
+<j:jelly xmlns:j="jelly:core" xmlns:st="jelly:stapler" xmlns:l="/lib/layout">
+    <l:layout title="JCasC Drift Inspector" permission="${app.ADMINISTER}" type="one-column">
+        <l:header>
+            <link rel="stylesheet" href="${rootURL}/plugin/jcasc-drift-inspector/css/jcasc-drift-inspector.css" />
+        </l:header>
+        <l:main-panel>
+            <div id="jdi-root" class="jdi-shell" data-base-url="${rootURL}/jcasc-drift-inspector" data-root-url="${rootURL}">
+                <!-- Header Bar -->
+                <div class="jdi-header">
+                    <div class="jdi-header-title">
+                        <div class="jdi-logo-badge" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="18" r="3"/>
+                                <circle cx="6" cy="6" r="3"/>
+                                <path d="M13 6h3a2 2 0 0 1 2 2v7"/>
+                                <path d="M11 18H8a2 2 0 0 1-2-2V9"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="jdi-h1">JCasC Drift Inspector</h1>
+                            <p class="jdi-subtitle">Compare declarative Configuration as Code YAML against the live running Jenkins controller</p>
+                        </div>
+                    </div>
+                    <div class="jdi-header-actions">
+                        <a href="${rootURL}/configure" class="jenkins-button jenkins-button--secondary jdi-btn-inline">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                            <span>Configure Rules</span>
+                        </a>
+                        <a href="${rootURL}/configuration-as-code" class="jenkins-button jenkins-button--secondary jdi-btn-inline">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <span>JCasC Console</span>
+                        </a>
+                        <button id="jdi-btn-scan" type="button" class="jenkins-button jenkins-button--primary jdi-btn-inline">
+                            <svg id="jdi-scan-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="23 4 23 10 17 10"/>
+                                <polyline points="1 20 1 14 7 14"/>
+                                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+                            </svg>
+                            <span>Run Drift Scan</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Warnings Banner Container -->
+                <div id="jdi-warnings" class="jdi-warnings jdi-hidden"></div>
+
+                <!-- KPI Summary Row -->
+                <div class="jdi-kpi-grid">
+                    <div class="jdi-kpi-card" id="jdi-kpi-status-card">
+                        <div class="jdi-kpi-label">Controller Sync Status</div>
+                        <div class="jdi-kpi-value" id="jdi-kpi-status">Scanning...</div>
+                        <div class="jdi-kpi-meta" id="jdi-kpi-timestamp">Awaiting report</div>
+                    </div>
+                    <div class="jdi-kpi-card">
+                        <div class="jdi-kpi-label">Managed Drifts</div>
+                        <div class="jdi-kpi-value" id="jdi-kpi-managed">0</div>
+                        <div class="jdi-kpi-meta" id="jdi-kpi-breakdown">0 modified · 0 removed · 0 added</div>
+                    </div>
+                    <div class="jdi-kpi-card">
+                        <div class="jdi-kpi-label">High Severity</div>
+                        <div class="jdi-kpi-value" id="jdi-kpi-high">0</div>
+                        <div class="jdi-kpi-meta" id="jdi-kpi-severity-meta">Security, nodes, clouds</div>
+                    </div>
+                    <div class="jdi-kpi-card">
+                        <div class="jdi-kpi-label">JCasC Sources</div>
+                        <div class="jdi-kpi-value" id="jdi-kpi-sources">0</div>
+                        <div class="jdi-kpi-meta" id="jdi-kpi-ignored">0 paths ignored</div>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <div class="jdi-tabs" role="tablist">
+                    <button type="button" class="jdi-tab jdi-tab--active" data-tab="explorer" role="tab" aria-selected="true">
+                        Drift Explorer <span class="jdi-tab-count" id="jdi-tab-count-explorer">0</span>
+                    </button>
+                    <button type="button" class="jdi-tab" data-tab="patch" role="tab" aria-selected="false">
+                        Reconciliation Patch (YAML)
+                    </button>
+                    <button type="button" class="jdi-tab" data-tab="sources" role="tab" aria-selected="false">
+                        Sources &amp; Ignore Rules
+                    </button>
+                    <button type="button" class="jdi-tab" data-tab="history" role="tab" aria-selected="false">
+                        Scan History <span class="jdi-tab-count" id="jdi-tab-count-history">0</span>
+                    </button>
+                </div>
+
+                <!-- TAB 1: Drift Explorer -->
+                <div id="jdi-panel-explorer" class="jdi-panel">
+                    <div class="jdi-toolbar">
+                        <div class="jdi-search-wrap">
+                            <svg class="jdi-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"/>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                            </svg>
+                            <input id="jdi-search" type="search" class="jenkins-input jdi-search-input" placeholder="Filter by YAML path, section, or value..." />
+                        </div>
+                        <div class="jdi-select-wrap">
+                            <select id="jdi-filter-type" class="jdi-select" aria-label="Filter by drift type">
+                                <option value="ALL">All Types</option>
+                                <option value="MODIFIED">Modified</option>
+                                <option value="REMOVED">Removed</option>
+                                <option value="ADDED_IN_LIVE">Added in Live</option>
+                                <option value="UNMANAGED_EXTRA">Unmanaged Extra</option>
+                            </select>
+                        </div>
+                        <div class="jdi-select-wrap">
+                            <select id="jdi-filter-severity" class="jdi-select" aria-label="Filter by severity">
+                                <option value="ALL">All Severities</option>
+                                <option value="HIGH">High</option>
+                                <option value="MEDIUM">Medium</option>
+                                <option value="LOW">Low</option>
+                            </select>
+                        </div>
+                        <label class="jdi-toggle-label">
+                            <input id="jdi-toggle-unmanaged" type="checkbox" />
+                            <span>Show Unmanaged Live Defaults (<span id="jdi-unmanaged-count">0</span>)</span>
+                        </label>
+                    </div>
+
+                    <div id="jdi-entries-container" class="jdi-entries"></div>
+                </div>
+
+                <!-- TAB 2: Reconciliation Patch -->
+                <div id="jdi-panel-patch" class="jdi-panel jdi-hidden">
+                    <div class="jdi-patch-toolbar">
+                        <div class="jdi-patch-desc">
+                            Minimal YAML snippet reflecting live controller values for drifted managed settings. Sensitive values are automatically redacted.
+                        </div>
+                        <div class="jdi-patch-actions">
+                            <button id="jdi-btn-copy-patch" type="button" class="jenkins-button jenkins-button--secondary jdi-btn-inline">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                </svg>
+                                <span>Copy Patch YAML</span>
+                            </button>
+                            <a href="${rootURL}/jcasc-drift-inspector/patch?download=true" class="jenkins-button jenkins-button--secondary jdi-btn-inline">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="7 10 12 15 17 10"/>
+                                    <line x1="12" y1="15" x2="12" y2="3"/>
+                                </svg>
+                                <span>Download Patch</span>
+                            </a>
+                            <button id="jdi-btn-download-json" type="button" class="jenkins-button jenkins-button--secondary jdi-btn-inline">
+                                <span>Export JSON Report</span>
+                            </button>
+                        </div>
+                    </div>
+                    <pre id="jdi-patch-code" class="jdi-code-block"></pre>
+                </div>
+
+                <!-- TAB 3: Sources & Ignore Rules -->
+                <div id="jdi-panel-sources" class="jdi-panel jdi-hidden">
+                    <div class="jdi-two-col">
+                        <div class="jdi-card">
+                            <h3 class="jdi-card-title">Loaded JCasC Sources</h3>
+                            <ul id="jdi-sources-list" class="jdi-list"></ul>
+                        </div>
+                        <div class="jdi-card">
+                            <h3 class="jdi-card-title">Active Ignore Patterns</h3>
+                            <ul id="jdi-ignores-list" class="jdi-list"></ul>
+                            <div class="jdi-card-footer">
+                                <a href="${rootURL}/configure" class="jenkins-button jenkins-button--secondary">Edit Ignore Patterns in Global Configuration</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: Scan History -->
+                <div id="jdi-panel-history" class="jdi-panel jdi-hidden">
+                    <div class="jdi-card">
+                        <h3 class="jdi-card-title">Recent Drift Scans</h3>
+                        <table class="jenkins-table jdi-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp (UTC)</th>
+                                    <th>Status</th>
+                                    <th>Managed Drifts</th>
+                                    <th>Modified</th>
+                                    <th>Removed</th>
+                                    <th>Added</th>
+                                    <th>High Severity</th>
+                                    <th>Duration</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jdi-history-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Custom Ignore Confirmation Modal (No native confirm()) -->
+                <div id="jdi-modal-backdrop" class="jdi-modal-backdrop jdi-hidden" role="dialog" aria-modal="true" aria-labelledby="jdi-modal-title">
+                    <div class="jdi-modal">
+                        <h3 id="jdi-modal-title" class="jdi-modal-title">Ignore YAML Path?</h3>
+                        <p class="jdi-modal-body">
+                            Add the following path to JCasC Drift Inspector's global ignore list and re-run the scan:
+                        </p>
+                        <code id="jdi-modal-path" class="jdi-modal-code"></code>
+                        <div class="jdi-modal-actions">
+                            <button id="jdi-modal-cancel" type="button" class="jenkins-button jenkins-button--secondary">Cancel</button>
+                            <button id="jdi-modal-confirm" type="button" class="jenkins-button jenkins-button--primary">Add Ignore Rule</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toast Container -->
+                <div id="jdi-toast-container" class="jdi-toast-container" aria-live="polite"></div>
+            </div>
+            <script src="${rootURL}/plugin/jcasc-drift-inspector/js/jcasc-drift-inspector.js"></script>
+        </l:main-panel>
+    </l:layout>
+</j:jelly>

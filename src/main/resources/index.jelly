@@ -1,0 +1,4 @@
+<?jelly escape-by-default='true'?>
+<div>
+    Detects, visualizes, and helps reconcile configuration drift between declarative Jenkins Configuration as Code (JCasC) YAML files and the live running Jenkins controller.
+</div>
